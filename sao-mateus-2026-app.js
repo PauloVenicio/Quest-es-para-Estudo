@@ -344,6 +344,7 @@ function finish(ask){
  const done=session.answers.filter(Boolean),hits=done.filter(a=>a.correct),all=session.questions,points=(100*hits.length/all.length);
  let passed=false;
  if(session.mode==="simulado"){
+  const rankingStatus=document.createElement("p");rankingStatus.id="rankingStatus";el("rankingStatus")?.remove();rankingStatus.textContent="Salvando ranking...";el("resultPanel").append(rankingStatus);window.CentralRanking?.submit("São Mateus",hits.length,all.length).then(t=>rankingStatus.textContent=t).catch(()=>rankingStatus.textContent="Não foi possível salvar o ranking.");
   const generalHit=hits.some(a=>a.group==="gerais"),specificHit=hits.some(a=>a.group==="especificos");
   passed=points>=50&&generalHit&&specificHit;
   el("resultTitle").textContent=passed?"🎉 Pontuação de aprovação no simulado":"📊 Simulado encerrado";
